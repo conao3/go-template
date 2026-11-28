@@ -2,7 +2,7 @@
 <p align="center"><strong>A small CLI that renders Go templates with Sprig functions and YAML parameters</strong></p>
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/go-template" alt="License"></a> <a href="https://github.com/conao3/go-template/stargazers"><img src="https://img.shields.io/github/stars/conao3/go-template?style=flat" alt="GitHub stars"></a></p>
 <p align="center"><a href="#features">Features</a> | <a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
-<h1 align="center">go-template</h1>
+<h1>go-template</h1>
 
 A lightweight CLI tool for rendering templates using Go's text/template engine with Sprig functions.
 
