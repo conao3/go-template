@@ -30,15 +30,20 @@ go install .
 ## Usage
 
 ```sh
-go-template -i <template-file> [-p <params-file>]
+go-template [-i <template-file>] [-p <params-file>] [--strict] [--execute <name>]
 ```
 
 ### Options
 
 | Flag | Description |
 |------|-------------|
-| `-i, --input` | Input template file (use `-` for stdin) |
-| `-p, --param` | YAML file containing template parameters |
+| `-i, --input` | Input template file. Omit this flag or use `-` to read from stdin. |
+| `-p, --param` | YAML file containing template parameters. Mappings, lists, and scalars are accepted. |
+| `--strict` | Fail if a field expression such as `.config.name` refers to a missing map key. This does not change the behavior of `index` or Sprig lookup functions. |
+| `--execute <name>` | Render the named template defined in the input instead of rendering the root template. |
+| `-h, --help` | Show usage and exit successfully. |
+
+Rendered text goes to stdout. Errors go to stderr and exit with status 1. An error during execution can leave partial output on stdout, so check the exit status before using the result. Only render templates you trust.
 
 ### Examples
 
@@ -55,6 +60,7 @@ Using range to iterate:
 
 ```sh
 $ go-template -i sample/02_range.yml
+
 - 0
 - 1
 - 2
@@ -69,9 +75,21 @@ $ go-template -i sample/03_injection.yml -p sample/03_injection.val.yml
 [1 2 3]
 
 $ go-template -i sample/03_injection_list.yml -p sample/03_injection.val.yml
+
 - item_1
 - item_2
 - item_3
+```
+
+Rendering just a named template, with missing map keys treated as errors:
+
+```sh
+# With a params.yml file containing: name: Ada
+$ go-template --strict --execute greeting -p params.yml <<'TEMPLATE'
+{{ define "greeting" }}Hello, {{ .name }}!
+{{ end }}
+TEMPLATE
+Hello, Ada!
 ```
 
 ## License
